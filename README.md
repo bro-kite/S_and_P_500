@@ -258,11 +258,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - PyTorch team for the excellent deep learning framework
 - Financial time series forecasting community
 
-## 📧 Contact
-
-For questions or collaboration:
-- Open an issue on GitHub
-- Email: [your-email@example.com]
 
 ## 🔮 Future Enhancements
 
