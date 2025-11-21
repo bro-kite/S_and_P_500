@@ -1,0 +1,89 @@
+# Configuration for S&P 500 Deep Learning Forecasting
+
+# Data settings
+data:
+  csv_path: "US_Data.csv"
+  target_column: "SP5006monthslater"
+  date_column: "DATE"
+  drop_columns: []
+  test_size: 0.15
+  validation_size: 0.15
+  sequence_length: 12  # Use 12 months of history
+  forecast_horizon: 1  # Predict 6 months ahead (already in data)
+
+# Feature engineering
+features:
+  use_lagged_features: true
+  lag_periods: [1, 2, 3, 6, 12]
+  use_rolling_features: true
+  rolling_windows: [3, 6, 12]
+  rolling_stats: ['mean', 'std', 'min', 'max']
+  use_technical_indicators: true
+  use_cyclical_encoding: true
+
+# Model architectures
+models:
+  lstm:
+    hidden_size: 128
+    num_layers: 3
+    dropout: 0.2
+    bidirectional: true
+
+  gru:
+    hidden_size: 128
+    num_layers: 3
+    dropout: 0.2
+    bidirectional: true
+
+  transformer:
+    d_model: 128
+    nhead: 8
+    num_encoder_layers: 4
+    dim_feedforward: 512
+    dropout: 0.1
+
+  nbeats:
+    stack_types: ['trend', 'seasonality', 'generic']
+    num_blocks: 3
+    num_layers: 4
+    layer_size: 512
+
+# Training settings
+training:
+  batch_size: 32
+  epochs: 200
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 20
+  reduce_lr_patience: 10
+  reduce_lr_factor: 0.5
+  gradient_clip: 1.0
+  optimizer: 'adam'
+  loss_function: 'mse'
+
+# Hyperparameter optimization
+optuna:
+  n_trials: 50
+  timeout: 3600  # 1 hour
+  n_jobs: -1
+
+# Ensemble settings
+ensemble:
+  use_ensemble: true
+  models: ['lstm', 'gru', 'transformer']
+  voting: 'weighted'  # or 'average'
+
+# Evaluation
+evaluation:
+  metrics: ['rmse', 'mae', 'mape', 'r2', 'directional_accuracy']
+  confidence_intervals: true
+  alpha: 0.05
+
+# Visualization
+visualization:
+  save_plots: true
+  plot_format: 'png'
+  dpi: 300
+
+# Random seed for reproducibility
+seed: 42
